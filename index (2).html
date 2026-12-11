@@ -1,0 +1,349 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestiónClientes Pro - Prototipo UX/UI</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge" aria-hidden="true">GC</span>
+      <div>
+        <h1>GestiónClientes Pro</h1>
+        <small>Plataforma Integral por Segmento Objetivo</small>
+      </div>
+    </div>
+    <nav aria-label="Navegación entre segmentos objetivo" class="segment-nav">
+      <button class="nav-btn active" data-target="view-seg1" aria-pressed="true">1. Multitareas</button>
+      <button class="nav-btn" data-target="view-seg2" aria-pressed="false">2. Planificador</button>
+      <button class="nav-btn" data-target="view-seg3" aria-pressed="false">3. Trabajadores Mayores</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PANTALLA 1: MULTITAREAS -->
+    <section id="view-seg1" class="segment-view active" aria-labelledby="title-seg1">
+      <div class="view-header">
+        <div>
+          <span class="tag">Segmento 1 · Perfil Operativo</span>
+          <h2 id="title-seg1">Buscador de Clientes por Día</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar perfiles por día">
+          <button type="button" class="pill-btn active" data-dia="todos">Todos los días</button>
+          <button type="button" class="pill-btn" data-dia="Lunes">Lunes</button>
+          <button type="button" class="pill-btn" data-dia="Martes">Martes</button>
+          <button type="button" class="pill-btn" data-dia="Miércoles">Miércoles</button>
+        </div>
+      </div>
+
+      <div class="grid-2-1">
+        <div>
+          <div class="card">
+            <div class="search-row">
+              <label for="input-dia-seg1" class="sr-only">Ingrese día o nombre del cliente</label>
+              <input type="text" id="input-dia-seg1" class="input-field" placeholder="🔍 Buscar por día (ej. Lunes) o nombre y apellido..." aria-label="Buscador de clientes por día" />
+              <button type="button" id="btn-buscar-dia" class="btn-accent">Buscar Día</button>
+            </div>
+            <div id="error-seg1" class="error-box" hidden role="alert">
+              <span>⚠️ No se encontraron clientes para ese criterio o el campo está vacío.</span>
+              <button type="button" id="btn-recuperar-seg1" class="btn-outline-sm">Restablecer búsqueda</button>
+            </div>
+          </div>
+
+          <div id="contenedor-perfiles-seg1">
+            <article class="card perfil-card" data-dia="Lunes" data-busqueda="lunes valeria rojas castillo 987654321">
+              <div class="card-top">
+                <h3>👤 Valeria Rojas Castillo</h3>
+                <span class="badge-dia">📅 Lunes · 09:30 AM</span>
+              </div>
+              <p class="contact-info"><strong>Teléfono de contacto:</strong> +51 987 654 321</p>
+              <div class="card-actions">
+                <button type="button" class="btn-accent btn-llamar-rapido">📞 Llamar / Contactar</button>
+                <button type="button" class="btn-outline btn-marcar-atendido">Marcar como atendido</button>
+              </div>
+            </article>
+
+            <article class="card perfil-card" data-dia="Lunes" data-busqueda="lunes mateo sánchez vega 912345678">
+              <div class="card-top">
+                <h3>👤 Mateo Sánchez Vega</h3>
+                <span class="badge-dia">📅 Lunes · 02:15 PM</span>
+              </div>
+              <p class="contact-info"><strong>Teléfono de contacto:</strong> +51 912 345 678</p>
+              <div class="card-actions">
+                <button type="button" class="btn-accent btn-llamar-rapido">📞 Llamar / Contactar</button>
+                <button type="button" class="btn-outline btn-marcar-atendido">Marcar como atendido</button>
+              </div>
+            </article>
+
+            <article class="card perfil-card" data-dia="Martes" data-busqueda="martes camila herrera díaz 998112233">
+              <div class="card-top">
+                <h3>👤 Camila Herrera Díaz</h3>
+                <span class="badge-dia">📅 Martes · 11:00 AM</span>
+              </div>
+              <p class="contact-info"><strong>Teléfono de contacto:</strong> +51 998 112 233</p>
+              <div class="card-actions">
+                <button type="button" class="btn-accent btn-llamar-rapido">📞 Llamar / Contactar</button>
+                <button type="button" class="btn-outline btn-marcar-atendido">Marcar como atendido</button>
+              </div>
+            </article>
+
+            <article class="card perfil-card" data-dia="Miércoles" data-busqueda="miércoles rodrigo paredes luna 945678123">
+              <div class="card-top">
+                <h3>👤 Rodrigo Paredes Luna</h3>
+                <span class="badge-dia">📅 Miércoles · 04:00 PM</span>
+              </div>
+              <p class="contact-info"><strong>Teléfono de contacto:</strong> +51 945 678 123</p>
+              <div class="card-actions">
+                <button type="button" class="btn-accent btn-llamar-rapido">📞 Llamar / Contactar</button>
+                <button type="button" class="btn-outline btn-marcar-atendido">Marcar como atendido</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="card ai-panel" aria-label="Asistente IA para multitareas">
+          <span class="ai-pill">🤖 Asistente (Simulación IA)</span>
+          <h3>Priorización Rápida del Día</h3>
+          <p class="muted-text">Activa o desactiva acciones automáticas para agilizar tu contacto con clientes:</p>
+          <div class="checklist-ia">
+            <label class="check-row">
+              <input type="checkbox" class="ia-check-seg1" checked />
+              <span>Ordenar perfiles por cercanía de hora</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="ia-check-seg1" checked />
+              <span>Preparar mensaje WhatsApp con 1 clic</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="ia-check-seg1" />
+              <span>Recordatorio automático 10 min antes</span>
+            </label>
+          </div>
+          <div class="feedback-box">
+            <strong>Control activo:</strong> <span id="contador-ia-seg1">2</span> de 3 reglas IA activas.
+            <br /><small>Explicabilidad IA: Se resaltan contactos del día actual para evitar cambios de contexto.</small>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: PLANIFICADOR -->
+    <section id="view-seg2" class="segment-view" aria-labelledby="title-seg2" hidden>
+      <div class="view-header">
+        <div>
+          <span class="tag">Segmento 2 · Perfil Analítico</span>
+          <h2 id="title-seg2">Registro, Confirmación y Reactivación</h2>
+        </div>
+      </div>
+
+      <!-- Panel superior: En qué paso se encuentra / Pasos que está realizando -->
+      <div class="card">
+        <div class="step-header-info">
+          <strong>Progreso actual:</strong> <span id="texto-paso-actual">Paso 1 de 3 — Registro de Cliente</span>
+        </div>
+        <div class="stepper" role="tablist" aria-label="Pasos que está realizando">
+          <button type="button" class="step-item done active-step" data-step="1">1. Registrar Cliente</button>
+          <button type="button" class="step-item" data-step="2">2. Panel de Confirmación</button>
+          <button type="button" class="step-item" data-step="3">3. Oportunidad y Reactivación</button>
+        </div>
+      </div>
+
+      <div class="grid-2-1">
+        <div>
+          <!-- Funcionalidad 1: Registrar Cliente -->
+          <div class="card">
+            <h3>1. Registrar Cliente</h3>
+            <form id="form-registro-seg2" novalidate>
+              <div class="form-grid-2">
+                <div>
+                  <label for="reg-nombre-seg2"><strong>Nombres y Apellidos:</strong></label>
+                  <input type="text" id="reg-nombre-seg2" class="input-field" placeholder="Ej. Elena Torres Gómez" />
+                </div>
+                <div>
+                  <label for="reg-telefono-seg2"><strong>Número de Contacto:</strong></label>
+                  <input type="tel" id="reg-telefono-seg2" class="input-field" placeholder="Ej. 987 123 456" />
+                </div>
+              </div>
+              <div id="error-seg2" class="error-box" hidden role="alert">
+                <span>⚠️ Completa el nombre y el teléfono del cliente antes de registrar.</span>
+                <button type="button" id="btn-recuperar-seg2" class="btn-outline-sm">Completar datos ejemplo</button>
+              </div>
+              <div class="card-actions">
+                <button type="submit" id="btn-registrar-cliente" class="btn-outline">Registrar y pasar a Confirmación</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Funcionalidad 2: Panel de Confirmación (Entrega o Servicio) -->
+          <div class="card">
+            <h3>2. Panel de Confirmación</h3>
+            <p class="muted-text">Selecciona la modalidad para evaluar <strong>tiempo operativo, costo y condiciones del cliente</strong>:</p>
+
+            <div class="modalidad-selector" role="group" aria-label="Elegir Entrega o Servicio">
+              <button type="button" id="btn-opt-entrega" class="pill-btn active" aria-pressed="true">🚚 Entrega</button>
+              <button type="button" id="btn-opt-servicio" class="pill-btn" aria-pressed="false">🛠️ Servicio</button>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Criterio Evaluado</th>
+                  <th>Modalidad Seleccionada</th>
+                  <th>Valor / Condición</th>
+                  <th>Validación</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-evaluacion-seg2">
+                <tr>
+                  <td><strong>Tiempo Operativo</strong></td>
+                  <td id="eval-mod-1">Entrega</td>
+                  <td id="eval-val-1">24 horas hábiles (Ruta Express)</td>
+                  <td><span class="status-ok">✔ Óptimo</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Costo Estimado</strong></td>
+                  <td id="eval-mod-2">Entrega</td>
+                  <td id="eval-val-2">S/ 35.00 (Tarifa estándar)</td>
+                  <td><span class="status-ok">✔ Aprobado</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Condiciones del Cliente</strong></td>
+                  <td id="eval-mod-3">Entrega</td>
+                  <td id="eval-val-3">Recepción en horario de oficina (9am - 5pm)</td>
+                  <td><span class="status-ok">✔ Verificado</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="card-actions">
+              <button type="button" id="btn-confirmar-todo" class="btn-accent">✔ Confirmar Todo</button>
+            </div>
+          </div>
+
+          <!-- Funcionalidad 3: Oportunidad de venta y reactivación de cliente -->
+          <div class="card">
+            <h3>3. Oportunidad de Venta y Reactivación de Cliente</h3>
+            <p class="muted-text">Clientes inactivos detectados con alta probabilidad de retorno según recomendaciones IA:</p>
+            <div class="reactivacion-list">
+              <div class="reactivacion-item">
+                <div>
+                  <strong>Jorge Mendoza Ruiz</strong> · Última compra hace 45 días
+                  <br /><small>Sugerencia IA: Ofrecer paquete de mantenimiento preventivo con 15% dcto.</small>
+                </div>
+                <button type="button" class="btn-outline btn-reactivar">Reactivar Cliente</button>
+              </div>
+              <div class="reactivacion-item">
+                <div>
+                  <strong>Sofía Navarro Quispe</strong> · Última entrega hace 60 días
+                  <br /><small>Sugerencia IA: Proponer reposición programada mensual.</small>
+                </div>
+                <button type="button" class="btn-outline btn-reactivar">Reactivar Cliente</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: IA y sus recomendaciones -->
+        <aside class="card ai-panel" aria-label="Recomendaciones de IA para el Planificador">
+          <span class="ai-pill">🤖 IA Recomendaciones (Simulación IA)</span>
+          <h3>Asistente de Planificación y Venta</h3>
+          <p class="muted-text">Ajusta tus prioridades para recalibrar las recomendaciones de confirmación y reactivación:</p>
+
+          <div class="slider-group">
+            <label for="slider-costo"><strong>Optimización de Costo:</strong> <span id="val-costo">75</span>%</label>
+            <input type="range" id="slider-costo" min="10" max="100" value="75" />
+          </div>
+
+          <div class="slider-group">
+            <label for="slider-reactivacion"><strong>Impulso de Reactivación:</strong> <span id="val-reactivacion">80</span>%</label>
+            <input type="range" id="slider-reactivacion" min="10" max="100" value="80" />
+          </div>
+
+          <div id="explicacion-ia-seg2" class="feedback-box">
+            <strong>Recomendación (Simulación IA):</strong> Para <strong>Entrega</strong>, con 75% de prioridad en costo y 80% en reactivación, conviene agrupar envíos matutinos y enviar cupón de retorno a clientes de +45 días.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: TRABAJADORES MAYORES -->
+    <section id="view-seg3" class="segment-view" aria-labelledby="title-seg3" hidden>
+      <div class="view-header">
+        <div>
+          <span class="tag">Segmento 3 · Diseño Inclusivo</span>
+          <h2 id="title-seg3">Carga Guiada de Datos</h2>
+        </div>
+        <!-- Botones superiores: aumentar tamaño de letra y alto contraste -->
+        <div class="a11y-controls" role="group" aria-label="Opciones de accesibilidad">
+          <button type="button" id="btn-texto-grande" class="btn-outline" aria-pressed="false">🔍 Aumentar tamaño de letra</button>
+          <button type="button" id="btn-alto-contraste" class="btn-outline" aria-pressed="false">🌓 Alto contraste</button>
+        </div>
+      </div>
+
+      <!-- Panel superior de paso a paso -->
+      <div class="card">
+        <div class="stepper" role="group" aria-label="Panel superior paso a paso">
+          <div class="step-item done active-step" id="seg3-paso-1">Paso 1: Escribir dato</div>
+          <div class="step-item" id="seg3-paso-2">Paso 2: Revisar etiquetas</div>
+          <div class="step-item" id="seg3-paso-3">Paso 3: Guardar seguro</div>
+        </div>
+      </div>
+
+      <div class="grid-2-1">
+        <div>
+          <div class="card">
+            <h3>Cargar Datos del Turno</h3>
+            <p class="muted-text">Escribe la información en el recuadro y agrégala como etiqueta fácil de revisar:</p>
+
+            <form id="form-cargar-seg3" novalidate>
+              <label for="input-dato-seg3"><strong>Dato a registrar:</strong></label>
+              <div class="search-row">
+                <input type="text" id="input-dato-seg3" class="input-field input-lg" placeholder="Ejemplo: Cliente atendido - Juan Pérez" />
+                <button type="button" id="btn-agregar-etiqueta" class="btn-outline">Agregar</button>
+              </div>
+
+              <div id="error-seg3" class="error-box" hidden role="alert">
+                <span>⚠️ Por favor escribe un dato antes de agregar o guardar.</span>
+                <button type="button" id="btn-recuperar-seg3" class="btn-outline-sm">Llenar ejemplo</button>
+              </div>
+
+              <div class="chips-area" aria-label="Datos cargados">
+                <span class="chip">Registro Inicial OK <button type="button" class="remove-chip" aria-label="Quitar Registro Inicial OK">×</button></span>
+              </div>
+
+              <div class="card-actions">
+                <button type="submit" id="btn-guardar-seg3" class="btn-accent btn-lg">✔ Cargar y Guardar Datos</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Panel IA de cómo cargar datos -->
+        <aside class="card ai-panel" aria-label="Panel IA guía de cómo cargar datos">
+          <span class="ai-pill">🤖 Guía (Simulación IA)</span>
+          <h3>¿Cómo cargar datos paso a paso?</h3>
+          <ol class="guia-lista">
+            <li><strong>Paso 1:</strong> Toca el recuadro blanco y escribe el nombre o actividad.</li>
+            <li><strong>Paso 2:</strong> Pulsa <em>Agregar</em> si deseas revisar el texto como etiqueta.</li>
+            <li><strong>Paso 3:</strong> Presiona el botón verde <em>Cargar y Guardar Datos</em>.</li>
+          </ol>
+
+          <button type="button" id="btn-leer-guia" class="btn-outline full-width" aria-pressed="false">
+            🔊 Escuchar guía en voz alta
+          </button>
+
+          <div id="feedback-ia-seg3" class="feedback-box">
+            <strong>Ayuda IA (Simulación IA):</strong> Si la letra te resulta pequeña, usa el botón superior <em>"Aumentar tamaño de letra"</em> o activa <em>"Alto contraste"</em> para mayor nitidez.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js"></script>
+</body>
+</html>
